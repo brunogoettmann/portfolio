@@ -5,7 +5,7 @@ on:
     inputs:
       version:
         type: string
-        default: 20.x
+        default: 26.x
         description: Node.js version required for the build
 
     outputs:
