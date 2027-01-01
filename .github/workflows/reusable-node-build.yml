@@ -2,12 +2,6 @@ name: Reusable - NodeJS Build & Test
 
 on:
   workflow_call:
-    inputs:
-      version:
-        type: string
-        default: 20.x
-        description: Node.js version required for the build
-
     outputs:
       artifact_name:
         value: node-artifacts
@@ -27,7 +21,7 @@ jobs:
       - name: Install node
         uses: actions/setup-node@v7
         with:
-          node-version: ${{ inputs.version }}
+          node-version-file: .nvmrc
 
       - name: Install dependencies
         run: yarn install
